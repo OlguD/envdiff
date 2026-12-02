@@ -1,77 +1,58 @@
 # envdiff
 
-A fast, zero-dependency C++17 CLI tool and header-only library to compare multiple `.env` files, detect missing or mismatched keys with line numbers, and merge unique variables into a single file.
+A fast, dependency-free `.env` file comparison tool and header-only library, written in C++17.
+
+Find missing or mismatched variables across environments (local, staging, prod) with a single command.
 
 ## Features
-- **Multi-file comparison:** Compare 2 or more `.env` files against a base file.
-- **Line-accurate reporting:** Shows exact line numbers for missing, extra, and differing variables.
-- **Smart merging:** Combine unique key-value pairs across all files into a single `.env` file without duplicates.
-- **Header-only library:** Easily integrate `envdiff.hpp` into your own C++ projects.
 
----
+- **Multi-file comparison:** Compare two or more `.env` files against a base file.
+- **Line-level reporting:** Shows missing, extra and differing variables with their exact line numbers.
+- **Smart merge:** Combines variables from different files into a single `.env` file without duplicates.
+- **Header-only library:** Drop `envdiff.hpp` into your project and use it directly.
+- **Zero dependencies:** Uses only the C++ standard library.
 
-## Quick Install (CLI)
+## Installation
 
-Run this single command in your terminal (Linux / macOS) to download, compile, and install `envdiff` globally:
+### Quick install (Linux / macOS)
 
 ```bash
-curl -fsSL https://githubusercontent.com | bash
+curl -fsSL https://raw.githubusercontent.com/USERNAME/envdiff/main/install.sh | bash
 ```
 
-### Manual Build (CMake or g++)
+### Build from source
+
+Requirements: a C++17 compiler (GCC 8+, Clang 7+).
+
 ```bash
-git clone https://github.com/OlguD/envdiff.git
+git clone https://github.com/USERNAME/envdiff.git
 cd envdiff
 g++ -std=c++17 -O3 -Iinclude src/main.cpp -o envdiff
 sudo mv envdiff /usr/local/bin/envdiff
 ```
 
----
+## Usage
 
-## CLI Usage
+### CLI
 
-Compare two or more `.env` files (the first file is treated as the base reference):
+The first file is treated as the base; the others are compared against it:
+
 ```bash
 envdiff .env.example .env .env.prod
 ```
 
----
+### C++ library
 
-## C++ Library Usage
+Copy `include/envdiff.hpp` into your project and include it:
 
-Since `envdiff` is a **header-only** library, you can use it in your own C++ projects in two ways:
-
-### Option 1: Direct Download (`curl`)
-Download `envdiff.hpp` directly into your project's include folder:
-```bash
-curl -O https://githubusercontent.com
-```
-
-### Option 2: CMake `FetchContent`
-Add this to your `CMakeLists.txt`:
-```cmake
-include(FetchContent)
-FetchContent_Declare(
-    envdiff
-    GIT_REPOSITORY https://github.com/OlguD/envdiff.git
-    GIT_TAG main
-)
-FetchContent_MakeAvailable(envdiff)
-
-target_link_libraries(your_target PRIVATE envdiff_lib)
-```
-
-### Example Code
 ```cpp
 #include "envdiff.hpp"
+```
 
-int main() {
-    auto env1 = envdiff::parseFile(".env");
-    auto env2 = envdiff::parseFile(".env.prod");
+## Supported `.env` format
 
-    envdiff::compareEnvFiles({".env", ".env.prod"}, {env1, env2});
-    envdiff::createMergedEnvFile({".env", ".env.prod"}, {env1, env2});
-
-    return 0;
-}
+```env
+# Comment lines are ignored
+DB_HOST=localhost
+DATABASE_URL=mysql://user:pass@host/db?ssl=true   # Values may contain '='
 ```
