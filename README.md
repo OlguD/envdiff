@@ -17,7 +17,7 @@ Find missing or mismatched variables across environments (local, staging, prod) 
 ### Quick install (Linux / macOS)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/USERNAME/envdiff/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/OlguD/envdiff/main/install.sh | bash
 ```
 
 ### Build from source
@@ -25,7 +25,7 @@ curl -fsSL https://raw.githubusercontent.com/USERNAME/envdiff/main/install.sh | 
 Requirements: a C++17 compiler (GCC 8+, Clang 7+).
 
 ```bash
-git clone https://github.com/USERNAME/envdiff.git
+git clone https://github.com/OlguD/envdiff.git
 cd envdiff
 g++ -std=c++17 -O3 -Iinclude src/main.cpp -o envdiff
 sudo mv envdiff /usr/local/bin/envdiff
