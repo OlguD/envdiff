@@ -1,5 +1,7 @@
 # envdiff
 
+![envdiff demo](assets/demo.gif)
+
 A fast, dependency-free `.env` file comparison tool and header-only library, written in C++17.
 
 Find missing or mismatched variables across environments (local, staging, prod) with a single command.
